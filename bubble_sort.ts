@@ -7,6 +7,7 @@ const bubbleSort = (arr: number[], ascending: boolean = true):number[] =>{
     
     // Loop through the array
     for (let i = 0; i < n - 1; i++) {
+        let swapped = false;
         
         // Loop through the array again for comparison
         for (let j = 0; j < n - i - 1; j++) {
@@ -17,6 +18,7 @@ const bubbleSort = (arr: number[], ascending: boolean = true):number[] =>{
                 temp = arr[j];
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
+                swapped = true;
             }
          
             // If ascending is false, sort in descending order
@@ -25,10 +27,17 @@ const bubbleSort = (arr: number[], ascending: boolean = true):number[] =>{
                     temp = arr[j];
                     arr[j] = arr[j + 1];
                     arr[j + 1] = temp;
+                    swapped = true;
                 
             }
+    
         }
     }
+    
+    // If no two elements were swapped by inner loop, then break
+    if (!swapped) {
+            break;
+        }
 }
     return arr;
 };
