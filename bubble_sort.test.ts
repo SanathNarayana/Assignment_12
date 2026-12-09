@@ -30,5 +30,10 @@ describe("Bubble Sort", () => {
     it("handles an empty array", () => {
         expect(bubbleSort([], true)).toEqual([]);
     });
-
+    it("keeps the original array unchanged", () => {
+        const originalArray = [3, 1, 4, 1, 5];
+        const sortedArray = bubbleSort(originalArray, true);
+        expect(originalArray).toEqual([3, 1, 4, 1, 5]);
+        expect(sortedArray).toEqual([1, 1, 3, 4, 5]);
+    })
 });
